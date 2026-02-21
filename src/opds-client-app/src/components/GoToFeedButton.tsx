@@ -27,7 +27,9 @@ export function GoToFeedButton({
             }}
             onClick={() => {
                 if (feedUrl) {
-                    navigate(`/${version}/${btoa(feedUrl)}`);
+                    navigate(
+                        `/${version}/${encodeURIComponent(btoa(feedUrl))}`,
+                    );
                 }
             }}
         >

@@ -31,7 +31,9 @@ export default function Feed({ data, version }: Props) {
                         onClick={() => {
                             const href = g.href;
                             if (href) {
-                                navigate(`/${version}/${btoa(href)}`);
+                                navigate(
+                                    `/${version}/${encodeURIComponent(btoa(href))}`,
+                                );
                             }
                         }}
                         className={

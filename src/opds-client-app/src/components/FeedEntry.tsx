@@ -35,7 +35,7 @@ export function FeedEntry({ data, version }: Props) {
                     onClick={() =>
                         navigationLink
                             ? navigate(
-                                  `/${version}/${btoa(navigationLink.href)}`,
+                                  `/${version}/${encodeURIComponent(btoa(navigationLink.href))}`,
                               )
                             : navigate(`/entry/${base64Encode(data)}`)
                     }
