@@ -36,6 +36,7 @@ function parseV1_2Link(
     linkElement: HTMLLinkElement,
     baseUrl: string,
 ): FeedLink | null {
+    const title = linkElement.getAttribute("title");
     const rel = linkElement.getAttribute("rel");
     const href = linkElement.getAttribute("href");
     if (!isValidString(href)) {
@@ -46,7 +47,7 @@ function parseV1_2Link(
         return null;
     }
     const absoluteHref = new URL(href, baseUrl).toString();
-    return { rel, href: absoluteHref, type };
+    return { title, rel, href: absoluteHref, type };
 }
 
 export async function fetchOpdsV1_2FeedData(url: string): Promise<FeedData> {
@@ -156,9 +157,13 @@ function parseV2_0StringOrLanguageObject(json: any): string | null {
 }
 
 function parseV2_0Link(jsonLink: any, baseUrl: string): FeedLink | null {
-    const rel = jsonLink.rel;
+    let title = jsonLink.title;
+    if (title && typeof title !== "string") {
+        title = undefined;
+    }
+    let rel = jsonLink.rel;
     if (rel && typeof rel !== "string") {
-        return null;
+        rel = undefined;
     }
     const href = jsonLink.href;
     if (!href || typeof href !== "string") {
@@ -169,7 +174,7 @@ function parseV2_0Link(jsonLink: any, baseUrl: string): FeedLink | null {
         return null;
     }
     const absoluteHref = new URL(href, baseUrl).toString();
-    return { rel, href: absoluteHref, type };
+    return { title, rel, href: absoluteHref, type };
 }
 
 function parseV2_0Links(jsonLinks: any, baseUrl: string): FeedLink[] {

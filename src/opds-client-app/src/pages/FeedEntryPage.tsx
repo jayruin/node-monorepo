@@ -15,7 +15,15 @@ import {
     faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Container, Group, NavLink, Stack, Text, Title } from "@mantine/core";
+import {
+    Container,
+    Group,
+    NavLink,
+    Stack,
+    Text,
+    Title,
+    Tooltip,
+} from "@mantine/core";
 import DOMPurify from "dompurify";
 import * as htmlEntities from "html-entities";
 import { Navigate, useParams } from "react-router-dom";
@@ -45,12 +53,16 @@ export function FeedEntryPage() {
                         }
                     />
                     {acquisitionLinks.map((l) => (
-                        <NavLink
-                            key={l.href}
-                            href={l.href}
-                            label={l.type}
-                            leftSection={<FontAwesomeIcon icon={faDownload} />}
-                        />
+                        <Tooltip label={l.title}>
+                            <NavLink
+                                key={l.href}
+                                href={l.href}
+                                label={l.type}
+                                leftSection={
+                                    <FontAwesomeIcon icon={faDownload} />
+                                }
+                            />
+                        </Tooltip>
                     ))}
                     <Text ta="center">{data.id}</Text>
                     <Text ta="center">{data.updated}</Text>

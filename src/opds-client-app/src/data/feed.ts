@@ -28,6 +28,7 @@ export interface FeedEntryData {
 }
 
 export interface FeedLink {
+    readonly title?: string | null;
     readonly rel?: string | null;
     readonly href: string;
     readonly type: string;
