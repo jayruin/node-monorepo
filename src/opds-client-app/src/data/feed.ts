@@ -75,7 +75,7 @@ export function canHandle(data: FeedEntryData) {
 }
 
 export function base64Encode(data: FeedEntryData) {
-    return btoa(encodeURIComponent(JSON.stringify(data)));
+    return encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(data))));
 }
 
 function isFeedEntryLink(unknownData: unknown): unknownData is FeedLink {
@@ -101,7 +101,9 @@ function isFeedEntryData(unknownData: unknown): unknownData is FeedEntryData {
 
 export function base64Decode(stringData: string) {
     try {
-        const data = JSON.parse(decodeURIComponent(atob(stringData)));
+        const data = JSON.parse(
+            decodeURIComponent(atob(decodeURIComponent(stringData))),
+        );
         if (!isFeedEntryData(data)) return undefined;
         return data;
     } catch {
