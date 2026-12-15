@@ -12,11 +12,7 @@ await fs.mkdir(distDirectory);
 
 const build = (projectDirectory) => new Promise((resolve, reject) => {
     const process = child_process.spawn(
-        "pnpm", 
-        [
-            "run",
-            "build",
-        ],
+        "pnpm run build", 
         { 
             cwd: projectDirectory,
             stdio: "inherit",

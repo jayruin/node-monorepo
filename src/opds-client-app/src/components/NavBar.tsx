@@ -3,7 +3,7 @@ import { ToggleThemeButton } from "./ToggleThemeButton";
 import { faPlug } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Flex, Select, TextInput } from "@mantine/core";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 interface Props {
     readonly currentVersion?: string | null;
@@ -18,11 +18,13 @@ export function NavBar({ currentVersion, currentUrl }: Props) {
             : versions[0];
     const validCurrentUrl = currentUrl ?? "";
     const [url, setUrl] = useState(validCurrentUrl);
+    const [prevUrl, setPrevUrl] = useState(validCurrentUrl);
     const [version, setVersion] = useState(validCurrentVersion);
     const buttonRef = useRef<HTMLButtonElement>(null);
-    useEffect(() => {
+    if (validCurrentUrl !== prevUrl) {
+        setPrevUrl(validCurrentUrl);
         setUrl(validCurrentUrl);
-    }, [validCurrentUrl]);
+    }
     return (
         <Flex>
             <ToggleThemeButton />

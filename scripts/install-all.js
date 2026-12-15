@@ -8,11 +8,7 @@ const srcDirectory = path.resolve(repoRoot, "src");
 
 const install = (projectDirectory) => new Promise((resolve, reject) => {
     const process = child_process.spawn(
-        "pnpm", 
-        [
-            "install",
-            "--frozen-lockfile",
-        ],
+        "pnpm install --frozen-lockfile", 
         { 
             cwd: projectDirectory,
             stdio: "inherit",
