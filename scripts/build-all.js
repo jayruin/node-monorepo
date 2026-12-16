@@ -23,11 +23,16 @@ const build = (projectDirectory) => new Promise((resolve, reject) => {
     process.on("error", (error) => reject(error));
 });
 
-for (const dirent of await fs.readdir(srcDirectory, { withFileTypes: true, })) {
-    if (!dirent.isDirectory()) {
-        continue;
+const typeDirectoryNames = ["apps"];
+for (const typeDirectoryName of typeDirectoryNames) {
+    const typeDirectory = path.resolve(srcDirectory, typeDirectoryName);
+    for (const dirent of await fs.readdir(typeDirectory, { withFileTypes: true, })) {
+        if (!dirent.isDirectory()) {
+            continue;
+        }
+        const projectDirectory = path.resolve(dirent.parentPath, dirent.name);
+        await build(projectDirectory);
+        await fs.rename(path.resolve(projectDirectory, "dist"), path.resolve(distDirectory, dirent.name));
     }
-    const projectDirectory = path.resolve(dirent.parentPath, dirent.name);
-    await build(projectDirectory);
-    await fs.rename(path.resolve(projectDirectory, "dist"), path.resolve(distDirectory, dirent.name));
 }
+

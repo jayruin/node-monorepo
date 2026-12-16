@@ -260,7 +260,7 @@ importers:
 
   .: {}
 
-  src/opds-client-app:
+  src/apps/opds-client-app:
     dependencies:
       '@fortawesome/fontawesome-svg-core':
         specifier: 'catalog:'
@@ -277,6 +277,12 @@ importers:
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
+      dompurify:
+        specifier: 'catalog:'
+        version: 3.5.1
+      html-entities:
+        specifier: 'catalog:'
+        version: 2.6.0
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -286,6 +292,9 @@ importers:
       react-router-dom:
         specifier: 'catalog:'
         version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      uuid:
+        specifier: 'catalog:'
+        version: 14.0.3
     devDependencies:
       '@eslint/js':
         specifier: 'catalog:'
@@ -302,9 +311,6 @@ importers:
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.3.1(vite@8.4.3)
-      dompurify:
-        specifier: 'catalog:'
-        version: 3.5.1
       eslint:
         specifier: 'catalog:'
         version: 10.17.0
@@ -314,12 +320,6 @@ importers:
       eslint-plugin-react-refresh:
         specifier: 'catalog:'
         version: 0.5.8(eslint@10.17.0)
-      globals:
-        specifier: 'catalog:'
-        version: 17.15.0
-      html-entities:
-        specifier: 'catalog:'
-        version: 2.6.0
       prettier:
         specifier: 'catalog:'
         version: 3.10.3
@@ -329,14 +329,11 @@ importers:
       typescript-eslint:
         specifier: 'catalog:'
         version: 8.76.0(eslint@10.17.0)(typescript@6.0.3)
-      uuid:
-        specifier: 'catalog:'
-        version: 14.0.3
       vite:
         specifier: 'catalog:'
         version: 8.4.3
 
-  src/react-template-app:
+  src/apps/react-template-app:
     dependencies:
       react:
         specifier: 'catalog:'
@@ -369,6 +366,49 @@ importers:
       globals:
         specifier: 'catalog:'
         version: 17.15.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.76.0(eslint@10.17.0)(typescript@6.0.3)
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.3
+
+  src/shared/config:
+    dependencies:
+      globals:
+        specifier: 'catalog:'
+        version: 17.15.0
+    devDependencies:
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 10.0.1(eslint@10.17.0)
+      '@trivago/prettier-plugin-sort-imports':
+        specifier: 'catalog:'
+        version: 7.0.0(prettier@3.10.3)
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.4)
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.3.1(vite@8.4.3)
+      eslint:
+        specifier: 'catalog:'
+        version: 10.17.0
+      eslint-plugin-react-hooks:
+        specifier: 'catalog:'
+        version: 7.1.1(eslint@10.17.0)
+      eslint-plugin-react-refresh:
+        specifier: 'catalog:'
+        version: 0.5.8(eslint@10.17.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.3
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

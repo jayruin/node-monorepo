@@ -1,5 +1,6 @@
 packages:
-  - src/*
+  - src/apps/*
+  - src/shared/*
 catalog:
   "@eslint/js": 10.0.1
   "@mantine/core": 9.9.1

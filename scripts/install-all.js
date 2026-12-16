@@ -20,10 +20,14 @@ const install = (projectDirectory) => new Promise((resolve, reject) => {
 });
 
 await install(repoRoot);
-for (const dirent of await fs.readdir(srcDirectory, { withFileTypes: true, })) {
-    if (!dirent.isDirectory()) {
-        continue;
+const typeDirectoryNames = ["apps", "shared"];
+for (const typeDirectoryName of typeDirectoryNames) {
+    const typeDirectory = path.resolve(srcDirectory, typeDirectoryName);
+    for (const dirent of await fs.readdir(typeDirectory, { withFileTypes: true, })) {
+        if (!dirent.isDirectory()) {
+            continue;
+        }
+        const projectDirectory = path.resolve(dirent.parentPath, dirent.name);
+        await install(projectDirectory);
     }
-    const projectDirectory = path.resolve(dirent.parentPath, dirent.name);
-    await install(projectDirectory);
 }

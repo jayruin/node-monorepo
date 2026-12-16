@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "types": "tsc --noEmit",
     "lint": "eslint .",
     "preview": "vite preview",
     "prettier": "prettier src --write"
@@ -16,9 +17,12 @@
     "@fortawesome/free-solid-svg-icons": "catalog:",
     "@fortawesome/react-fontawesome": "catalog:",
     "@tanstack/react-query": "catalog:",
+    "dompurify": "catalog:",
+    "html-entities": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "catalog:"
+    "react-router-dom": "catalog:",
+    "uuid": "catalog:"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
@@ -26,16 +30,12 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "dompurify": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-react-hooks": "catalog:",
     "eslint-plugin-react-refresh": "catalog:",
-    "globals": "catalog:",
-    "html-entities": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
-    "uuid": "catalog:",
     "vite": "catalog:"
   }
 }
