@@ -1,6 +1,6 @@
 import { FeedData } from "../data/feed";
 import hoverStyles from "../styles/hover.module.css";
-import FeedEntriesGrid from "./FeedEntriesGrid";
+import { FeedEntriesGrid } from "./FeedEntriesGrid";
 import { GoToFeedButton } from "./GoToFeedButton";
 import {
     faAngleLeft,
@@ -17,7 +17,7 @@ interface Props {
     readonly version: string;
 }
 
-export default function Feed({ data, version }: Props) {
+export function Feed({ data, version }: Props) {
     const navigate = useNavigate();
     return (
         <Stack>

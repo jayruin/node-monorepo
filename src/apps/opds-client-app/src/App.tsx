@@ -1,5 +1,5 @@
 import { fetchOpdsV1_2FeedData, fetchOpdsV2_0FeedData } from "./data/fetchers";
-import ConnectPage from "./pages/ConnectPage";
+import { ConnectPage } from "./pages/ConnectPage";
 import { FeedEntryPage } from "./pages/FeedEntryPage";
 import { FeedPage } from "./pages/FeedPage";
 import { MantineProvider } from "@mantine/core";
@@ -9,7 +9,7 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 
 const queryClient = new QueryClient();
 
-export default function App() {
+export function App() {
     return (
         <MantineProvider defaultColorScheme="auto">
             <QueryClientProvider client={queryClient}>

@@ -1,6 +1,6 @@
 import { ErrorMessage } from "../components/ErrorMessage";
-import Feed from "../components/Feed";
-import Loading from "../components/Loading";
+import { Feed } from "../components/Feed";
+import { Loading } from "../components/Loading";
 import { NavBar } from "../components/NavBar";
 import { FeedData } from "../data/feed";
 import { Page } from "./Page";

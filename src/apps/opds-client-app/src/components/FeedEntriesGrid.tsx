@@ -7,7 +7,7 @@ interface Props {
     readonly version: string;
 }
 
-export default function FeedEntriesGrid({ data, version }: Props) {
+export function FeedEntriesGrid({ data, version }: Props) {
     return (
         <div className={gridStyles.grid}>
             {data.map((d) => (
