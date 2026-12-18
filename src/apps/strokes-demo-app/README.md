@@ -1,1 +1,1 @@
-# OPDS Client App
+# Strokes Demo App

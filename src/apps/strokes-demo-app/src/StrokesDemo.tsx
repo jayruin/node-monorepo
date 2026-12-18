@@ -13,29 +13,8 @@ import { use, useState } from "react";
 const loadStrokes = async () => {
     const baseUrl = import.meta.env.VITE_STROKES_BASE_URL;
     const strokes = await import(
-        /* @vite-ignore */ new URL("strokes-core.js", baseUrl).href
+        /* @vite-ignore */ new URL("strokes-full.js", baseUrl).href
     );
-    const sourceNames = [
-        "zh-hanziwriter",
-        "ja-kanjivg",
-        "ja-animcjk",
-        "ko-animcjk",
-        "zhHans-animcjk",
-        "zhHant-animcjk",
-    ];
-    for (const sourceName of sourceNames) {
-        const source = await import(
-            /* @vite-ignore */ new URL(`${sourceName}.source.js`, baseUrl).href
-        );
-        strokes.registerSource(source);
-    }
-    const formatNames = ["canvas-2d", "svg-css", "svg-smil", "svg-wa"];
-    for (const formatName of formatNames) {
-        const format = await import(
-            /* @vite-ignore */ new URL(`${formatName}.format.js`, baseUrl).href
-        );
-        strokes.registerFormat(format);
-    }
     return strokes;
 };
 
